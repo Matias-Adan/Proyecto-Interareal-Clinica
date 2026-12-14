@@ -1,0 +1,570 @@
+﻿/* Estilo futbolero para Login y Register */
+
+/* Reset base: quita márgenes y rellenos por defecto y hace que padding/border no agranden el tamaño total de las cajas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo general de la página: imagen del estadio con capa azul semitransparente, centrada y adaptada a toda la pantalla */
+body {
+    font-family: 'Inter', sans-serif;
+    background-image: linear-gradient(rgba(0, 63, 100, 0.2), rgba(0, 59, 99, 0.2)), url('../images/estadio.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    overflow-x: hidden;
+    color: #f4f4f4;
+    padding: 20px;
+}
+
+/* Caja contenedora principal para vistas como login o registro (tarjeta oscura translúcida y centrada) */
+.layout-container {
+    position: relative;
+    z-index: 1;
+    width: min(420px, calc(100% - 32px));
+    padding: 32px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+/* Título principal en mayúsculas, espaciado y con brillo verde estilo cancha */
+h1 {
+    text-align: center;
+    color: #e6f7d1;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-shadow: 0 0 14px rgba(38, 194, 80, 0.6);
+}
+
+/* Texto secundario o de aviso centrado */
+.muted {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 18px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 80, 80, 0.4);
+}
+
+/* Contenedor vertical con separación uniforme entre campos de formulario */
+.form-card {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Etiquetas de campos en mayúsculas y tono verde claro */
+label {
+    display: block;
+    color: #c9f5c3;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Campos de texto/entrada oscuros y semitransparentes */
+input {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f8f9f4;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.25s ease;
+    position: relative;
+    z-index: 2;
+}
+
+/* Color del texto de ayuda (placeholder) dentro de los inputs */
+input::placeholder {
+    color: rgba(248, 249, 244, 0.6);
+}
+
+/* Resalta el input cuando el usuario escribe o hace foco en él */
+input:focus {
+    border-color: rgba(36, 187, 110, 0.9);
+    background: rgba(255, 255, 255, 0.17);
+    box-shadow: 0 0 16px rgba(36, 187, 110, 0.25);
+}
+
+/* Estilo base de botones grandes (usado en formularios) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Reflejo sutil encima del botón */
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 40%);
+    opacity: 0.25;
+    transition: opacity 0.2s ease;
+}
+
+/* Eleva ligeramente el botón al pasar el mouse */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Aumenta el brillo del reflejo en hover */
+.btn:hover::before {
+    opacity: 0.35;
+}
+
+/* Variante principal verde degradado */
+.btn-primary {
+    background: linear-gradient(135deg, #2bbf4c, #0c7a2a);
+    box-shadow: 0 10px 25px rgba(16, 91, 34, 0.4);
+}
+
+/* Párrafos centrados debajo de formularios */
+p {
+    text-align: center;
+    margin-top: 16px;
+    color: #d9f8c9;
+}
+
+/* Enlaces generales en verde claro y resaltados al pasar el mouse */
+a {
+    color: #a7ff8c;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+a:hover {
+    color: #ffffff;
+}
+
+/* Encabezado centrado */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Enlaces dentro del header con forma de píldora */
+header a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(8, 13, 8, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f4f4f4;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+header a:hover {
+    background: rgba(36, 187, 110, 0.2);
+    border-color: rgba(36, 187, 110, 0.5);
+}
+
+/* Ajustes responsive para pantallas chicas (celulares hasta 520px) */
+@media (max-width: 520px) {
+    .layout-container {
+        padding: 24px;
+        margin: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Contenedor ancho para el panel principal / dashboard */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgb(24, 24, 24, 0.5);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Subtítulo centrado debajo del título principal */
+.header-subtitle {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 30px;
+}
+
+/* Separación vertical entre secciones del panel */
+.section {
+    margin: 30px 0;
+}
+
+/* Encabezado de cada sección con línea inferior azul */
+.section-title {
+    font-size: 24px;
+    color: #ffffff;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Estilos generales de tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+/* Cabecera de tabla en azul */
+table thead {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Celdas y encabezados de tabla */
+table th, table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Oscurece un poco la fila al pasar el cursor para facilitar lectura */
+table tbody tr:hover {
+    background-color: #00000079;
+}
+
+/* Enlaces dentro de tablas */
+table a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+table a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Contenedor de filtros o selectores (por ejemplo, elegir club/competición) */
+.selector-container {
+    margin-bottom: 20px;
+}
+
+.selector-container label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.selector-container select {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+/* Botón verde dentro del selector */
+.selector-container button {
+    padding: 8px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 10px;
+}
+
+.selector-container button:hover {
+    background-color: #218838;
+}
+
+/* Tarjeta destacada para el MVP / jugador destacado */
+.mvp-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.mvp-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+/* Grilla de 3 columnas para estadísticas del MVP */
+.mvp-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.mvp-info div {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.mvp-info strong {
+    display: block;
+    font-size: 14px;
+    color: #ddd;
+    margin-bottom: 5px;
+}
+
+.mvp-info span {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Contenedor inferior para botones de sesión */
+.auth-buttons {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+/* Botones de autenticación fijos arriba a la derecha (Login y Register) */
+.auth-buttons-header {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    gap: 15px;
+}
+
+/* Estilo base para los botones de autenticación en la esquina superior */
+.btn-auth {
+    padding: 14px 42px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Barrido de luz horizontal al hacer hover en .btn-auth */
+.btn-auth::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.35s ease;
+    z-index: 0;
+}
+
+/* Resplandor radial en .btn-auth */
+.btn-auth::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+/* Botón Iniciar Sesión (primer botón en el header) en degradado azul */
+.auth-buttons-header .btn-auth:first-child {
+    background: linear-gradient(135deg, #0066ff 0%, #0047cc 50%, #003399 100%);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 102, 255, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.auth-buttons-header .btn-auth:first-child:hover {
+    background: linear-gradient(135deg, #0080ff 0%, #0056dd 50%, #0043b3 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px rgba(0, 102, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.auth-buttons-header .btn-auth:first-child:hover::after {
+    opacity: 1;
+}
+
+/* Botón Registrarse (variante secundaria) en degradado gris */
+.auth-buttons-header .btn-auth.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 50%, #4a525c 100%);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(108, 117, 125, 0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.auth-buttons-header .btn-auth.btn-secondary:hover {
+    background: linear-gradient(135deg, #7a8590 0%, #687078 50%, #565f6a 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px rgba(108, 117, 125, 0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.auth-buttons-header .btn-auth.btn-secondary:hover::after {
+    opacity: 1;
+}
+
+/* Desplaza el barrido de luz al pasar el cursor */
+.btn-auth:hover::before {
+    left: 0;
+}
+
+/* Ligero retroceso al presionar el botón */
+.btn-auth:active {
+    transform: translateY(-2px);
+}
+
+/* Adaptación de botones de autenticación en pantallas hasta 768px */
+@media (max-width: 768px) {
+    .auth-buttons-header {
+        top: 15px;
+        right: 15px;
+        gap: 12px;
+    }
+
+    .btn-auth {
+        padding: 12px 24px;
+        font-size: 11px;
+    }
+}
+
+/* OJO: esta regla .btn pisa a la definición anterior de .btn si se cargan en este orden */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 0 10px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* Modificador gris para botones secundarios */
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Mensaje cuando una tabla o sección no tiene datos */
+.no-data {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+/* Grilla de 2 columnas para los botones administrativos */
+.admin-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Si querés 3 columnas en fila: repeat(3, 1fr); */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Estilo base de botones administrativos */
+.btn-admin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    min-height: 60px;
+}
+
+/* Botón administrativo primario en verde neón con texto negro */
+.btn-admin.btn-primary {
+    background: linear-gradient(135deg, #1fff4c 0%, #00ff88 100%);
+    color: #000;
+    box-shadow: 0 10px 30px rgba(31, 255, 76, 0.4);
+}
+
+.btn-admin.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(31, 255, 76, 0.5);
+}
+
+/* Botón administrativo secundario (actualmente con el mismo estilo verde neón) */
+.btn-admin.btn-secondary {
+    background: linear-gradient(135deg, #1fff4c 0%, #00ff88 100%);
+    color: #000;
+    box-shadow: 0 10px 30px rgba(31, 255, 76, 0.4);
+}
+
+.btn-admin.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(31, 255, 76, 0.4);
+}
+
+/* En pantallas menores a 768px los botones administrativos pasan a 1 columna */
+@media (max-width: 768px) {
+    .admin-buttons {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .btn-admin {
+        padding: 14px 16px;
+        font-size: 12px;
+    }
+}
